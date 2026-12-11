@@ -1,0 +1,7 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Cegah akses langsung ke folder config, includes, dan database
+    RewriteRule ^(config|includes|database)/ - [F,L]
+</IfModule>

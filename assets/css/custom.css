@@ -1,0 +1,200 @@
+/* ============================================================================
+   DESAPP - Gaya Antarmuka Formal Hijau-Putih (Responsif & Sidebar Fleksibel)
+   Lokasi: assets/css/custom.css
+   ============================================================================ */
+
+:root {
+    --desapp-primary: #157347;
+    --desapp-primary-dark: #0f5132;
+    --desapp-primary-soft: #eaf6f0;
+    --desapp-border: #dbe7e1;
+    --desapp-bg: #f6f9f7;
+    --desapp-text: #1f2933;
+    --desapp-muted: #5c6b73;
+    --sidebar-width: 260px;
+    --sidebar-compact-width: 78px;
+}
+
+body.desapp-body {
+    background-color: var(--desapp-bg);
+    color: var(--desapp-text);
+    font-size: 0.925rem;
+    overflow-x: hidden;
+}
+
+/* Wrapper utama */
+.desapp-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.desapp-sidebar {
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+    background-color: #ffffff;
+    border-right: 1px solid var(--desapp-border);
+    display: flex;
+    flex-direction: column;
+    transition: width 0.2s ease, min-width 0.2s ease, transform 0.25s ease;
+    z-index: 1030;
+}
+
+.desapp-sidebar-header {
+    padding: 1rem 1.1rem;
+    border-bottom: 1px solid var(--desapp-border);
+    background-color: var(--desapp-primary-soft);
+}
+
+.desapp-nav {
+    padding: 0.75rem 0.6rem;
+    flex: 1 1 auto;
+    overflow-y: auto;
+}
+
+.desapp-nav .nav-link {
+    color: var(--desapp-text);
+    border-radius: 8px;
+    padding: 0.55rem 0.75rem;
+    margin-bottom: 0.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.desapp-nav .nav-link i {
+    font-size: 1.05rem;
+    color: var(--desapp-primary);
+    flex-shrink: 0;
+}
+
+.desapp-nav .nav-link:hover {
+    background-color: var(--desapp-primary-soft);
+    color: var(--desapp-primary-dark);
+}
+
+.desapp-nav .nav-link.active {
+    background-color: var(--desapp-primary);
+    color: #ffffff;
+}
+
+.desapp-nav .nav-link.active i {
+    color: #ffffff;
+}
+
+.desapp-submenu {
+    padding-left: 1.75rem;
+}
+
+.desapp-submenu .nav-link {
+    padding: 0.42rem 0.65rem;
+    font-size: 0.875rem;
+}
+
+/* Mode Sidebar Diperkecil (Compact / Icon Rail) */
+body.sidebar-compact .desapp-sidebar {
+    width: var(--sidebar-compact-width);
+    min-width: var(--sidebar-compact-width);
+}
+
+body.sidebar-compact .desapp-sidebar .sidebar-label,
+body.sidebar-compact .desapp-sidebar .sidebar-village-meta,
+body.sidebar-compact .desapp-sidebar .submenu-arrow {
+    display: none !important;
+}
+
+body.sidebar-compact .desapp-sidebar .nav-link {
+    justify-content: center;
+    padding: 0.6rem;
+}
+
+body.sidebar-compact .desapp-submenu {
+    padding-left: 0;
+}
+
+/* Mode Sidebar Disembunyikan Sepenuhnya */
+body.sidebar-hidden .desapp-sidebar {
+    display: none;
+}
+
+/* Area Kanan (Topbar + Konten + Footer) */
+.desapp-main-area {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.desapp-topbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--desapp-border);
+    padding: 0.65rem 1.25rem;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+.desapp-content {
+    flex: 1 1 auto;
+    padding: 1.25rem;
+}
+
+.desapp-footer {
+    background-color: #ffffff;
+    border-top: 1px solid var(--desapp-border);
+    padding: 0.8rem 1.25rem;
+    font-size: 0.82rem;
+    color: var(--desapp-muted);
+}
+
+/* Kartu & Komponen */
+.desapp-card {
+    background-color: #ffffff;
+    border: 1px solid var(--desapp-border);
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 81, 50, 0.04);
+}
+
+.stat-icon-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background-color: var(--desapp-primary-soft);
+    color: var(--desapp-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.btn-desapp {
+    background-color: var(--desapp-primary);
+    border-color: var(--desapp-primary);
+    color: #ffffff;
+}
+
+.btn-desapp:hover,
+.btn-desapp:focus {
+    background-color: var(--desapp-primary-dark);
+    border-color: var(--desapp-primary-dark);
+    color: #ffffff;
+}
+
+/* Responsif Mobile / Tablet */
+@media (max-width: 991.98px) {
+    body.desapp-body:not(.mobile-sidebar-open) .desapp-sidebar {
+        display: none;
+    }
+    body.mobile-sidebar-open .desapp-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        display: flex;
+        width: var(--sidebar-width);
+        box-shadow: 0 0 24px rgba(0, 0, 0, 0.18);
+    }
+}
