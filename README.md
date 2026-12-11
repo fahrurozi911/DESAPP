@@ -31,20 +31,6 @@
 
 ---
 
-## Tangkapan Layar (Screenshots)
-
-> *Ganti placeholder di bawah ini dengan tangkapan layar aplikasi Anda di folder `docs/screenshots/`.*
-
-| Dashboard Utama | Laporan Arsip & Ekspor |
-| :---: | :---: |
-| ![Dashboard DESAPP](docs/screenshots/dashboard.png) | ![Laporan Arsip](docs/screenshots/laporan.png) |
-
-| Modul Kearsipan | Administrasi & Audit Log |
-| :---: | :---: |
-| ![Modul Kearsipan](docs/screenshots/modul-arsip.png) | ![Audit Log](docs/screenshots/audit-log.png) |
-
----
-
 ## Struktur Direktori
 
 ```text
